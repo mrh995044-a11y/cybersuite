@@ -1,0 +1,10 @@
+# Generated packages and local signing identities must never be committed.
+/dist/
+/.certs/
+*.zxp
+*.p12
+*.pfx
+*.pass
+
+# Local tool downloads; source and documentation remain trackable.
+/tools/ZXPSignCmd*

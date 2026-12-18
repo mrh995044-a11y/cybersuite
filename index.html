@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B0714">
+  <meta name="color-scheme" content="dark">
+  <title>CyberSuit · After Effects</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true">
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2l1.7 6.3L20 10l-6.3 1.7L12 18l-1.7-6.3L4 10l6.3-1.7L12 2zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></symbol>
+    <symbol id="i-transition" viewBox="0 0 24 24"><path d="M4 7h12m0 0l-3-3m3 3l-3 3M20 17H8m0 0l3-3m-3 3l3 3"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6.5h7l2-2h9v15H3v-13zM3 9h18"/></symbol>
+    <symbol id="i-tools" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+    <symbol id="i-ease" viewBox="0 0 24 24"><path d="M4 19C4 8 9 5 20 5M4 19h16M4 19V4"/><circle cx="8" cy="9" r="1.5"/><circle cx="16" cy="6" r="1.5"/></symbol>
+    <symbol id="i-comp" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 22h8M12 18v4M7 9l3 3-3 3M13 15h4"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m0 0L7 8m5-5l5 5M4 14v6h16v-6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7V5z"/></symbol>
+    <symbol id="i-wand" viewBox="0 0 24 24"><path d="M4 20L18 6l2 2L6 22l-2-2zM14 4l1-2M19 8h3M15 12l2 2M5 4l1 2M2 9h3"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+    <symbol id="i-audio" viewBox="0 0 24 24"><path d="M4 14v-4M8 18V6M12 15V9M16 20V4M20 14v-4"/></symbol>
+    <symbol id="i-track" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 5l-6 7 6 7M16 5l6 7-6 7M14 3l-4 18"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7V3l-2 2a9 9 0 10 2.2 10M20 3h-4"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></symbol>
+  </svg>
+
+  <div class="app-shell" id="appShell">
+    <header class="app-header">
+      <div class="ambient-pulse" aria-hidden="true"></div>
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="brand-copy"><h1>CYBER<span>SUIT</span></h1><p>AFTER EFFECTS WORKSPACE</p></div>
+      <div class="header-actions">
+        <span class="host-status" id="hostStatus"><i></i><span>CONNECTING</span></span>
+        <button class="icon-button" type="button" data-action="toggleSettings" aria-label="Open settings" title="Settings">
+          <svg class="icon"><use xlink:href="#i-settings" href="#i-settings"></use></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="context-strip">
+      <span id="compContext" class="context-comp">No active composition</span>
+      <span id="playheadContext" class="context-time">00:00:00</span>
+    </div>
+
+    <nav class="tabs" aria-label="CyberSuit workspaces">
+      <div class="tabs-track" id="tabsTrack">
+        <span class="tab-indicator" id="tabIndicator" aria-hidden="true"></span>
+        <button type="button" class="tab-button active" data-tab="ai" aria-selected="true"><svg class="icon"><use xlink:href="#i-spark" href="#i-spark"></use></svg><span>AI</span></button>
+        <button type="button" class="tab-button" data-tab="transitions" aria-selected="false"><svg class="icon"><use xlink:href="#i-transition" href="#i-transition"></use></svg><span>Transitions</span></button>
+        <button type="button" class="tab-button" data-tab="presets" aria-selected="false"><svg class="icon"><use xlink:href="#i-folder" href="#i-folder"></use></svg><span>Presets</span></button>
+        <button type="button" class="tab-button" data-tab="tools" aria-selected="false"><svg class="icon"><use xlink:href="#i-tools" href="#i-tools"></use></svg><span>Tools</span></button>
+        <button type="button" class="tab-button" data-tab="ease" aria-selected="false"><svg class="icon"><use xlink:href="#i-ease" href="#i-ease"></use></svg><span>Ease</span></button>
+        <button type="button" class="tab-button" data-tab="comp" aria-selected="false"><svg class="icon"><use xlink:href="#i-comp" href="#i-comp"></use></svg><span>Comp</span></button>
+      </div>
+    </nav>
+
+    <div class="busy-bar" id="busyBar" hidden aria-live="polite">
+      <div class="waveform" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <span id="busyLabel">Working</span>
+    </div>
+
+    <main class="workspace">
+      <!-- AI -->
+      <section class="tab-panel active" id="panel-ai" data-panel="ai">
+        <div class="section-heading"><div><span class="eyebrow">GENERATIVE TOOLKIT</span><h2>AI studio</h2></div><span class="badge provider-badge" id="providerBadge">Public AI</span></div>
+
+        <article class="card captions-card">
+          <div class="card-title"><span class="card-icon purple"><svg class="icon"><use xlink:href="#i-audio" href="#i-audio"></use></svg></span><div><h3>Auto Captions</h3><p>Word-timed text, styled in one click.</p></div><span class="mini-badge" id="transcriptBadge">NO TRANSCRIPT</span></div>
+          <div class="field-grid two">
+            <label class="field"><span>Audio source</span><select id="audioSource"><option value="layer">Selected layer</option><option value="comp">Comp work area</option></select></label>
+            <label class="field"><span>Transcriber</span><select id="transcriber"><option value="auto">Auto / fallback</option><option value="deepgram">Deepgram Nova</option><option value="groq">Groq Whisper</option></select></label>
+          </div>
+          <div class="button-row"><button type="button" class="button secondary" data-action="extractAudio"><svg class="icon"><use xlink:href="#i-upload" href="#i-upload"></use></svg>Extract WAV</button><button type="button" class="button primary" data-action="transcribeAudio"><svg class="icon"><use xlink:href="#i-spark" href="#i-spark"></use></svg>Transcribe</button></div>
+          <div class="readout" id="audioReadout">No audio extracted yet. FFmpeg is only needed for media extraction.</div>
+          <p class="hint">Comp work area extraction requires a WAV/AIFF template that reads back Audio Output <strong>On</strong> and Video Output <strong>Off</strong>; Auto is refused. Review comp/layer audio switches—file readback cannot prove the recording is not silent. If a failed render leaves AE busy, stop it and remove the reported temporary item/file manually.</p>
+          <div class="subsection-heading"><h4>Keyless pasted script / SRT</h4><span>No speech upload</span></div>
+          <label class="field"><span>Paste transcript or SRT</span><textarea id="pastedTranscript" rows="5" placeholder="Paste a script, plain transcript, or SRT with --> timestamps"></textarea></label>
+          <div class="field-grid two"><label class="field"><span>Timeline start (seconds)</span><input id="pastedStart" type="number" min="0" step="0.1" value="0"></label><label class="field"><span>Duration for untimed text (seconds)</span><input id="pastedDuration" type="number" min="0" step="0.1" value="0" placeholder="Auto"></label></div>
+          <div class="button-row"><button type="button" class="button secondary" data-action="usePastedTranscript">Use pasted transcript</button><button type="button" class="button secondary" data-action="polishTranscript">Polish + highlight</button></div>
+          <p class="inline-status" id="transcriptStatus" role="status" aria-live="polite"></p>
+          <div class="field-grid two align-end">
+            <label class="field"><span>Caption style</span><select id="captionStyle"><option value="pop">Pop / bounce</option><option value="karaoke">Karaoke highlight</option><option value="minimal">Clean minimal</option></select></label>
+            <label class="check-field"><input id="polishCaptions" type="checkbox" checked><span>Polish + highlight with active AI</span></label>
+          </div>
+          <div class="button-row"><button type="button" class="button primary" data-action="generateCaptions"><svg class="icon"><use xlink:href="#i-wand" href="#i-wand"></use></svg>Generate captions</button><button type="button" class="button secondary" data-action="saveCaptionStyle">Save layer style</button></div>
+          <p class="hint">Save Style reads the selected text layer’s font, size, colors, stroke and position. Saved styles appear in the style menu.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-title"><span class="card-icon cyan"><svg class="icon"><use xlink:href="#i-code" href="#i-code"></use></svg></span><div><h3>Expression / Script Assistant</h3><p>Describe it. Preview it. Apply it.</p></div></div>
+          <div class="segmented-control" role="group" aria-label="Assistant type"><button type="button" class="segment active" data-action="assistantMode" data-mode="expression">Expression</button><button type="button" class="segment" data-action="assistantMode" data-mode="script">ExtendScript</button></div>
+          <label class="field"><span>Describe the result</span><textarea id="assistantPrompt" rows="3" placeholder="e.g. Add a soft overshoot to the selected Position keyframes"></textarea></label>
+          <div class="selection-readout" id="assistantContext">No selection read yet.</div>
+          <div class="button-row"><button type="button" class="button secondary" data-action="refreshContext"><svg class="icon"><use xlink:href="#i-refresh" href="#i-refresh"></use></svg>Read selection</button><button type="button" class="button primary" data-action="generateAssistant"><svg class="icon"><use xlink:href="#i-spark" href="#i-spark"></use></svg>Generate code</button></div>
+          <label class="field"><span>Preview · <em id="assistantKind">expression</em></span><textarea id="assistantOutput" class="code-input" rows="6" spellcheck="false" placeholder="Generated code appears here for review."></textarea></label>
+          <div class="notes" id="assistantNotes"></div>
+          <div class="button-row"><button type="button" class="button secondary" data-action="applyAssistant">Apply expression</button><button type="button" class="button secondary" data-action="runAssistant">Run script</button></div>
+        </article>
+
+        <article class="card media-card">
+          <div class="card-title"><span class="card-icon cyan"><svg class="icon"><use xlink:href="#i-spark" href="#i-spark"></use></svg></span><div><h3>Public AI media generator</h3><p>NexRay · download to temp · import at playhead.</p></div><span class="mini-badge">NO KEY</span></div>
+          <label class="field"><span>Shared media prompt</span><textarea id="mediaPrompt" rows="3" placeholder="Describe the voiceover, music, image, logo, or B-roll you want"></textarea></label>
+          <div class="field-grid two">
+            <label class="field"><span>Voice engine</span><select id="ttsEngine"><option value="gemini">Gemini TTS</option><option value="dracin">Dracin TTS</option></select></label>
+            <label class="field"><span>B-roll engine</span><select id="videoEngine"><option value="veo2">Veo 2</option><option value="veo3">Veo 3 + reference URL</option></select></label>
+          </div>
+          <div class="field-grid two">
+            <label class="field"><span>Image ratio</span><select id="imageRatio"><option value="auto">Auto · active comp</option><option value="16:9">16:9</option><option value="9:16">9:16</option><option value="1:1">1:1</option><option value="4:5">4:5</option><option value="21:9">21:9</option></select></label>
+            <label class="field"><span>Veo 3 reference image URL (optional)</span><input id="videoImageUrl" type="url" placeholder="https://public.example/reference.jpg" spellcheck="false"></label>
+          </div>
+          <p class="readout" id="ratioReadout">Auto · open an active comp to detect its ratio</p>
+          <div class="button-grid media-buttons">
+            <button type="button" class="button secondary" data-action="generateMedia" data-kind="tts">Voiceover</button>
+            <button type="button" class="button secondary" data-action="generateMedia" data-kind="music">Music</button>
+            <button type="button" class="button secondary" data-action="generateMedia" data-kind="image">Image</button>
+            <button type="button" class="button secondary" data-action="generateMedia" data-kind="logo">Logo</button>
+            <button type="button" class="button secondary" data-action="generateMedia" data-kind="video">B-roll video</button>
+          </div>
+          <p class="inline-status" id="mediaStatus" role="status" aria-live="polite"></p>
+          <p class="hint">Prompts and uploaded frames go to the third-party NexRay service. Availability, output rights, retries, and content policies are controlled by that service; CyberSuit does not guarantee generation or import compatibility.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-title"><span class="card-icon purple"><svg class="icon"><use xlink:href="#i-comp" href="#i-comp"></use></svg></span><div><h3>AI frame edit</h3><p>Export the comp frame or choose a local image.</p></div></div>
+          <label class="field"><span>Edit instruction</span><textarea id="frameEditPrompt" rows="2" placeholder="e.g. Remove the background and add soft cyan rim light"></textarea></label>
+          <div class="field-grid two align-end"><label class="field"><span>Engine</span><select id="frameEngine"><option value="gptimage">GPT Image</option><option value="nanobanana">Nano Banana</option></select></label><label class="field"><span>Local PNG / JPEG (optional)</span><input id="frameFile" type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg"></label></div>
+          <div class="button-row"><button type="button" class="button secondary" data-action="exportFrame">Export current frame</button><button type="button" class="button primary" data-action="editFrame">Edit &amp; import frame</button></div>
+          <p class="readout" id="frameReadout">No frame exported or selected.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-title"><span class="card-icon cyan"><svg class="icon"><use xlink:href="#i-wand" href="#i-wand"></use></svg></span><div><h3>Image to prompt</h3><p>Turn a public image URL into an editable prompt.</p></div></div>
+          <label class="field"><span>Public HTTPS image URL</span><input id="imagePromptUrl" type="url" placeholder="https://public.example/image.jpg" spellcheck="false"></label>
+          <button type="button" class="button secondary full" data-action="imageToPrompt">Generate prompt from image</button>
+          <label class="field"><span>Review prompt</span><textarea id="imagePromptOutput" rows="3" placeholder="Generated prompt appears here"></textarea></label>
+          <button type="button" class="button secondary full" data-action="useImagePrompt">Use in media prompt</button>
+        </article>
+
+        <article class="card compact-card">
+          <div class="card-title"><span class="card-icon purple"><svg class="icon"><use xlink:href="#i-upload" href="#i-upload"></use></svg></span><div><h3>Import local media</h3><p>Image, video, or audio at the playhead.</p></div></div>
+          <input id="mediaImportFile" type="file" accept=".wav,.mp3,.m4a,.aac,.aif,.aiff,.png,.jpg,.jpeg,.webp,.gif,.mp4,.mov,.webm">
+          <button type="button" class="button secondary full" data-action="importMedia">Import chosen file</button>
+        </article>
+
+        <article class="card">
+          <div class="card-title"><span class="card-icon purple"><svg class="icon"><use xlink:href="#i-track" href="#i-track"></use></svg></span><div><h3>Auto Track helper</h3><p>Native Tracker → Null → linked transform.</p></div></div>
+          <div class="field-grid two align-end"><label class="field"><span>Link channels</span><select id="trackMode"><option value="both">X + Y</option><option value="x">X only</option><option value="y">Y only</option></select></label><button type="button" class="button primary" data-action="autoTrack">Create Null + Tracker</button></div>
+          <p class="hint">Select a source layer first. In AE’s Tracker, track it, set Edit Target to the CyberSuit Null, then Apply. The layer link is already prepared.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-title"><span class="card-icon cyan"><svg class="icon"><use xlink:href="#i-audio" href="#i-audio"></use></svg></span><div><h3>Dialogue Cleanup & SFX</h3><p>Local sounds, inserted at the playhead.</p></div></div>
+          <div class="drop-zone" id="sfxDrop"><input id="sfxFolder" type="file" webkitdirectory directory multiple accept=".wav,.mp3,.m4a,.aac,.aif,.aiff" hidden><svg class="icon"><use xlink:href="#i-folder" href="#i-folder"></use></svg><strong>Drop audio here</strong><span>or choose a local folder</span><button type="button" class="button tiny secondary" data-action="pickSfx">Choose folder</button></div>
+          <div class="field-grid two"><label class="check-field"><input id="cleanupEnabled" type="checkbox"><span>FFmpeg cleanup</span></label><label class="field compact"><span>High-pass Hz</span><input id="highPass" type="number" min="0" max="1000" value="80"></label></div>
+          <label class="range-field"><span>Noise reduction <b id="noiseValue">10</b></span><input id="noiseReduction" type="range" min="0" max="30" value="10"></label>
+          <div class="field-grid two"><input class="input" id="sfxSearch" type="search" placeholder="Filter sounds" aria-label="Filter sounds"><button type="button" class="button primary" data-action="insertSfx">Insert at playhead</button></div>
+          <div class="file-list empty" id="sfxList">No local sounds loaded.</div>
+        </article>
+      </section>
+
+      <!-- Transitions -->
+      <section class="tab-panel" id="panel-transitions" data-panel="transitions" hidden>
+        <div class="section-heading"><div><span class="eyebrow">NATIVE EFFECT RECIPES</span><h2>Transitions</h2></div><span class="badge">AE NATIVE</span></div>
+        <div class="card compact-card"><div class="field-grid two align-end"><label class="field"><span>Duration (seconds)</span><input id="transitionDuration" type="number" min="0.1" max="5" step="0.1" value="0.6"></label><label class="check-field"><input id="premiumEffects" type="checkbox"><span>Optional Sapphire / BCC / Deep Glow</span></label></div><p class="hint">Each recipe creates an adjustment layer centered on the playhead. No third-party plug-in is required.</p></div>
+        <div class="transition-grid" id="transitionGrid">
+          <button type="button" class="transition-card" data-action="createTransition" data-transition="shake"><span class="transition-preview preview-shake"><i></i><i></i><i></i></span><strong>Shake Flash</strong><small>Impact + exposure</small></button>
+          <button type="button" class="transition-card" data-action="createTransition" data-transition="zoom"><span class="transition-preview preview-zoom"><i></i></span><strong>Zoom Into Edit</strong><small>Scale punch</small></button>
+          <button type="button" class="transition-card" data-action="createTransition" data-transition="parallel"><span class="transition-preview preview-parallel"><i></i><i></i></span><strong>Smooth Parallel</strong><small>Soft directional slide</small></button>
+          <button type="button" class="transition-card" data-action="createTransition" data-transition="warp"><span class="transition-preview preview-warp"><i></i></span><strong>Warp Flash</strong><small>Optics + turbulence</small></button>
+          <button type="button" class="transition-card" data-action="createTransition" data-transition="hyperlapse"><span class="transition-preview preview-hyperlapse"><i></i><i></i><i></i></span><strong>Hyperlapse</strong><small>Stepped energy</small></button>
+          <button type="button" class="transition-card" data-action="createTransition" data-transition="glitch"><span class="transition-preview preview-glitch"><i></i><i></i><i></i></span><strong>Glitch + Shake</strong><small>Digital fracture</small></button>
+          <button type="button" class="transition-card" data-action="createTransition" data-transition="watermark"><span class="transition-preview preview-watermark"><i>CYBER</i></span><strong>Watermark</strong><small>Flash reveal</small></button>
+        </div>
+      </section>
+
+      <!-- Presets -->
+      <section class="tab-panel" id="panel-presets" data-panel="presets" hidden>
+        <div class="section-heading"><div><span class="eyebrow">LOCAL LIBRARY</span><h2>Presets</h2></div><span class="badge" id="presetCount">0 FFX</span></div>
+        <div class="card compact-card">
+          <input class="input" id="presetSearch" type="search" placeholder="Search presets instantly" aria-label="Search presets">
+          <div class="button-row"><button type="button" class="button secondary" data-action="pickPresetFiles"><svg class="icon"><use xlink:href="#i-plus" href="#i-plus"></use></svg>Add .ffx</button><button type="button" class="button secondary" data-action="scanPresetFolders"><svg class="icon"><use xlink:href="#i-folder" href="#i-folder"></use></svg>Scan folders</button></div>
+          <input id="presetFiles" type="file" accept=".ffx" multiple hidden><input id="presetFolders" type="file" webkitdirectory directory multiple hidden>
+          <div class="chip-row" id="presetCategories"><button type="button" class="chip active" data-action="presetCategory" data-category="all">All</button><button type="button" class="chip" data-action="presetCategory" data-category="favorites">Favorites</button></div>
+          <div class="field-grid two align-end"><label class="field"><span>Apply to</span><select id="presetTarget"><option value="selected">Selected layers</option><option value="adjustment">New adjustment layer</option></select></label><button type="button" class="button primary" data-action="applyPreset">Apply preset</button></div>
+          <div class="readout" id="presetFoldersReadout">Add files or scan a folder. Nothing is uploaded.</div>
+        </div>
+        <div class="preset-list empty" id="presetList">Your local .ffx presets will appear here.</div>
+      </section>
+
+      <!-- Tools -->
+      <section class="tab-panel" id="panel-tools" data-panel="tools" hidden>
+        <div class="section-heading"><div><span class="eyebrow">PRODUCTION UTILITIES</span><h2>Tools</h2></div><span class="badge">UNDOABLE</span></div>
+        <article class="card">
+          <div class="card-title"><span class="card-icon purple"><svg class="icon"><use xlink:href="#i-tools" href="#i-tools"></use></svg></span><div><h3>Arrange</h3><p>Selection-aware timeline cleanup.</p></div></div>
+          <div class="button-grid"><button type="button" class="button secondary" data-action="movePlayhead">Move static layers to playhead</button><button type="button" class="button secondary" data-action="precomposeEach">Pre-compose each</button><button type="button" class="button secondary" data-action="unprecompose" title="One neutral, static, unparented 2D pre-comp only; complex setups are refused without changes">Simple un-precompose</button><button type="button" class="button secondary" data-action="duplicateComp">Duplicate comp</button><button type="button" class="button secondary" data-action="splitText">Split text by word</button><button type="button" class="button secondary" data-action="fixFrameBlend">Fix frame-blend edges</button></div>
+          <div class="field-grid two align-end"><label class="field"><span>Staircase frame offset</span><input id="frameOffset" type="number" min="0.01" step="0.5" value="1"></label><label class="check-field"><input id="staircaseStart" type="checkbox" checked><span>Start at playhead</span></label></div>
+          <button type="button" class="button primary full" data-action="staircase">Staircase static selected layers</button>
+          <div class="field-grid three align-end rename-grid"><label class="field"><span>Bulk rename pattern</span><input id="renamePattern" type="text" value="CS_{n}"></label><label class="field compact"><span>Start</span><input id="renameStart" type="number" value="1" min="0"></label><button type="button" class="button secondary" data-action="bulkRename">Rename</button></div>
+          <div class="field-grid two align-end"><label class="field"><span>Edge padding (px)</span><input id="blendPadding" type="number" min="1" max="500" value="32"></label><span class="hint">Uses native Grow Bounds.</span></div>
+          <p class="hint">Rename tokens: <code>{n}</code> and <code>{original}</code>. Pre-compose moves all attributes. Simple un-precompose accepts one neutral static 2D pre-comp and refuses complex setups without changes. Word splitting uses approximate spacing at the current time and protects complex/animated layouts.</p>
+        </article>
+        <article class="card">
+          <div class="card-title"><span class="card-icon cyan"><svg class="icon"><use xlink:href="#i-audio" href="#i-audio"></use></svg></span><div><h3>Audio</h3><p>Fast mix and dialogue finishing.</p></div></div>
+          <label class="range-field"><span>Reverb wet <b id="reverbValue">35%</b></span><input id="reverbWet" type="range" min="0" max="100" value="35"></label>
+          <button type="button" class="button primary full" data-action="addReverb">Add / update native Reverb</button>
+          <div class="field-grid two align-end"><label class="field"><span>Gain change (dB)</span><input id="gainDb" type="number" step="0.5" value="6"></label><div class="button-row"><button type="button" class="button secondary" data-action="gainLower">Lower</button><button type="button" class="button secondary" data-action="gainBoost">Boost</button></div></div>
+          <p class="hint">Gain offsets every existing keyframe, preserving the shape of your automation.</p>
+        </article>
+        <article class="card">
+          <div class="card-title"><span class="card-icon purple"><svg class="icon"><use xlink:href="#i-comp" href="#i-comp"></use></svg></span><div><h3>Color & Cuts</h3><p>Exposure and marker-based editorial.</p></div></div>
+          <button type="button" class="button secondary full" data-action="balanceBrightness">Auto Levels · analyzed adjustment layer</button>
+          <div class="field-grid two align-end"><label class="field"><span>Cut workflow</span><select id="cutMode"><option value="adjustment">Empty adjustment layer per segment</option><option value="split">Split selected layers</option></select></label><button type="button" class="button primary" data-action="splitCuts">Apply cuts</button></div>
+          <p class="hint">Add comp markers at cut points first. Layer markers are used when a single layer is selected and the comp has none. Auto Levels analyzes each frame and may shift color or flicker; review the result.</p>
+        </article>
+      </section>
+
+      <!-- Ease -->
+      <section class="tab-panel" id="panel-ease" data-panel="ease" hidden>
+        <div class="section-heading"><div><span class="eyebrow">CURVE LAB</span><h2>Ease</h2></div><span class="badge">SVG</span></div>
+        <article class="card ease-card">
+          <div class="chip-row ease-presets"><button type="button" class="chip active" data-action="easePreset" data-preset="easy">Easy Ease</button><button type="button" class="chip" data-action="easePreset" data-preset="snappy">Snappy</button><button type="button" class="chip" data-action="easePreset" data-preset="smooth">Smooth</button><button type="button" class="chip" data-action="easePreset" data-preset="expo">Expo</button><button type="button" class="chip" data-action="easePreset" data-preset="punch">Punch</button></div>
+          <svg id="easeSvg" class="ease-svg"></svg>
+          <div class="ease-value" id="easeValue">cubic-bezier(0.42, 0, 0.58, 1)</div>
+          <div class="bezier-inputs"><label>X1<input id="easeX1" type="number" min="0" max="1" step="0.01" value="0.42"></label><label>Y1<input id="easeY1" type="number" min="-0.5" max="1.5" step="0.01" value="0"></label><label>X2<input id="easeX2" type="number" min="0" max="1" step="0.01" value="0.58"></label><label>Y2<input id="easeY2" type="number" min="-0.5" max="1.5" step="0.01" value="1"></label></div>
+          <div class="field-grid two align-end"><label class="field"><span>Apply to</span><select id="easeTarget"><option value="properties">Selected properties</option><option value="layers">Selected layer transforms</option></select></label><button type="button" class="button secondary" data-action="previewEase"><svg class="icon"><use xlink:href="#i-play" href="#i-play"></use></svg>Preview</button></div>
+          <button type="button" class="button primary full" data-action="applyEase">Apply curve to keyframes</button>
+          <p class="hint">Drag the handles or focus one and use arrow keys. Every segment on the selected properties is updated; spatial paths use AE’s speed units, and any AE clamping or readback mismatch is reported.</p>
+        </article>
+        <article class="card"><div class="card-title"><span class="card-icon cyan"><svg class="icon"><use xlink:href="#i-spark" href="#i-spark"></use></svg></span><div><h3>Motion expressions</h3><p>Non-destructive toggles for generated expressions.</p></div></div><div class="button-row"><button type="button" class="button secondary" data-action="toggleMotion" data-mode="overshoot">Overshoot on / off</button><button type="button" class="button secondary" data-action="toggleMotion" data-mode="bounce">Bounce on / off</button></div><p class="hint">Select keyframed properties, or choose layer transforms above. Existing custom expressions are never overwritten.</p></article>
+      </section>
+
+      <!-- Comp -->
+      <section class="tab-panel" id="panel-comp" data-panel="comp" hidden>
+        <div class="section-heading"><div><span class="eyebrow">OUTPUT & FINISH</span><h2>Comp</h2></div><span class="badge">LOCAL</span></div>
+        <article class="card"><div class="card-title"><span class="card-icon purple"><svg class="icon"><use xlink:href="#i-comp" href="#i-comp"></use></svg></span><div><h3>Render & Convert</h3><p>Queue the active composition or grab a frame.</p></div></div><label class="check-field"><input id="startRender" type="checkbox"><span>Start render immediately after queuing</span></label><label class="check-field"><input id="ameFallback" type="checkbox"><span>AE 2020–2022: hand off to Media Encoder (choose H.264 and Start there)</span></label><div class="button-row"><button type="button" class="button primary" data-action="queueH264">Queue H.264 .mp4</button><button type="button" class="button secondary" data-action="saveFrame">Save frame as PNG</button></div><p class="hint">AE’s save dialog chooses the destination. H.264 uses an installed H.264 output template when available.</p></article>
+        <article class="card"><div class="card-title"><span class="card-icon cyan"><svg class="icon"><use xlink:href="#i-tools" href="#i-tools"></use></svg></span><div><h3>Resize & Center</h3><p>Scale and center measured source bounds at this time; masks/effects are not included.</p></div></div><div class="field-grid two align-end"><label class="field"><span>Scale percentage</span><input id="resizeScale" type="number" min="1" max="1000" value="100"></label><button type="button" class="button primary" data-action="resizeCenter">Resize + center</button></div></article>
+        <article class="card"><div class="card-title"><span class="card-icon purple"><svg class="icon"><use xlink:href="#i-comp" href="#i-comp"></use></svg></span><div><h3>Reframe Comp</h3><p>Social ratios with animation-aware centering.</p></div></div><div class="field-grid two"><label class="field"><span>Ratio</span><select id="reframeRatio"><option value="16:9">16:9 · Landscape</option><option value="9:16">9:16 · Vertical</option><option value="1:1">1:1 · Square</option><option value="4:5">4:5 · Social</option><option value="custom">Custom pixels</option></select></label><label class="check-field"><input id="reframeCenter" type="checkbox" checked><span>Shift layer animation to center</span></label></div><div class="field-grid two"><label class="field"><span>Width px</span><input id="reframeWidth" type="number" min="4" max="30000" value="1920"></label><label class="field"><span>Height px</span><input id="reframeHeight" type="number" min="4" max="30000" value="1080"></label></div><button type="button" class="button primary full" data-action="reframeComp">Reframe active comp</button></article>
+        <article class="card"><div class="card-title"><span class="card-icon cyan"><svg class="icon"><use xlink:href="#i-folder" href="#i-folder"></use></svg></span><div><h3>Project Care</h3><p>Sort the bin and release cached data.</p></div></div><div class="button-row"><button type="button" class="button secondary" data-action="tidyProject">Tidy Project Bin</button><button type="button" class="button secondary danger" data-action="purgeCaches"><svg class="icon"><use xlink:href="#i-trash" href="#i-trash"></use></svg>Purge Memory + Disk Cache</button></div><p class="hint">Tidy sorts root-level items into Comps, Footage, Audio, Solids and Images while preserving existing subfolders. Purge uses AE’s All Caches command.</p></article>
+      </section>
+    </main>
+
+    <footer class="app-footer"><span><i class="local-dot"></i>LOCAL TOOLS · PUBLIC AI DEFAULT</span><span>v1.1.0</span></footer>
+  </div>
+
+  <div class="drawer-overlay" id="settingsOverlay" data-action="closeSettings" hidden></div>
+  <aside class="settings-drawer" id="settingsDrawer" aria-hidden="true" aria-label="CyberSuit settings">
+    <div class="drawer-header"><div><span class="eyebrow">LOCAL PREFERENCES</span><h2>Settings</h2></div><button type="button" class="icon-button" data-action="closeSettings" aria-label="Close settings"><svg class="icon"><use xlink:href="#i-close" href="#i-close"></use></svg></button></div>
+    <div class="drawer-content">
+      <section class="settings-section"><h3>Public AI + optional keys</h3><p><strong>Public AI is the default.</strong> Code, chat, caption polish and media use <code>https://api.nexray.eu.cc</code>. Add keys only for Groq chat/code or Deepgram/Groq audio transcription. Keys stay in this panel’s localStorage.</p><label class="field"><span>Public coder model</span><select id="coderModel"><option value="qwen3-coder">qwen3-coder</option><option value="deepseek-v3.1">deepseek-v3.1</option><option value="kimi-k2.1">kimi-k2.1</option><option value="glm-4.6">glm-4.6</option></select></label><label class="field"><span>Groq API key (optional)</span><input id="groqKey" type="password" autocomplete="off" spellcheck="false" placeholder="gsk_…"></label><label class="field"><span>Deepgram API key (optional)</span><input id="deepgramKey" type="password" autocomplete="off" spellcheck="false" placeholder="Deepgram key"></label><label class="field"><span>Groq chat model</span><input id="groqModel" type="text" value="llama-3.3-70b-versatile" spellcheck="false"></label><div class="field-grid two"><label class="field"><span>Deepgram model</span><select id="deepgramModel"><option value="nova-2">Nova-2</option><option value="nova-3">Nova-3</option></select></label><label class="field"><span>Whisper model</span><input id="whisperModel" type="text" value="whisper-large-v3-turbo" spellcheck="false"></label></div><label class="check-field"><input id="whisperFallback" type="checkbox" checked><span>Allow Groq Whisper fallback</span></label><div class="button-row"><button type="button" class="button primary" data-action="saveSettings">Save settings</button><button type="button" class="button danger secondary" data-action="resetKeys">Reset Keys</button></div></section>
+      <section class="settings-section"><h3>Local media helper</h3><p>Optional FFmpeg path. Leave blank to use <code>ffmpeg</code> from PATH.</p><label class="field"><span>FFmpeg executable</span><input id="ffmpegPath" type="text" spellcheck="false" placeholder="/usr/local/bin/ffmpeg or C:\\ffmpeg\\bin\\ffmpeg.exe"></label><button type="button" class="button secondary full" data-action="testFfmpeg">Test FFmpeg</button></section>
+      <section class="settings-section"><h3>Privacy & safety</h3><p>By default, prompts, pasted text selected for polish, and frame uploads go directly to public NexRay; optional audio goes to your chosen Groq/Deepgram account. Do not submit confidential material to a public service. Preset/SFX browsing and pasted SRT timing stay local. Generated code always requires your explicit Apply/Run review. Imported temp media must be retained or consolidated with the project.</p></section>
+    </div>
+  </aside>
+
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="js/CSInterface.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/ffmpeg.js"></script>
+  <script src="js/ease.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

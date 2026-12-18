@@ -1,0 +1,56 @@
+name: Build and verify CyberSuit ZXP
+
+on:
+  push:
+    branches:
+      - arena/f243b280-cybersuite
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cybersuit-zxp-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Download and authenticate Adobe ZXPSignCmd 4.1.3
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $tools = Join-Path $env:RUNNER_TEMP "cybersuit-tools"
+          New-Item -ItemType Directory -Force -Path $tools | Out-Null
+          $signer = Join-Path $tools "ZXPSignCmd.exe"
+          $uri = "https://raw.githubusercontent.com/Adobe-CEP/CEP-Resources/8897cfaf9801b0ad5321951199dd831a82964583/ZXPSignCMD/4.1.3/x64/ZXPSignCmd.exe"
+          $expected = "ffc2223167225ce61d024eb463fc5ad1a1be16133f99ef334a646f7311916c98"
+          Invoke-WebRequest -UseBasicParsing -Uri $uri -OutFile $signer
+          $actual = (Get-FileHash -Algorithm SHA256 $signer).Hash.ToLowerInvariant()
+          if ($actual -ne $expected) {
+            throw "ZXPSignCmd SHA-256 mismatch: expected $expected, got $actual"
+          }
+          if ((Get-Item $signer).Length -ne 4542464) {
+            throw "ZXPSignCmd size mismatch"
+          }
+          "ZXPSignCmd SHA-256 verified: $actual"
+          "ZXPSIGNCMD=$signer" | Out-File -FilePath $env:GITHUB_ENV -Encoding ascii -Append
+
+      - name: Sign and verify with Adobe ZXPSignCmd
+        shell: cmd
+        run: build-zxp.bat
+
+      - name: Upload only the verified ZXP
+        uses: actions/upload-artifact@v4
+        with:
+          name: CyberSuit-self-signed-zxp
+          path: dist/CyberSuit.zxp
+          if-no-files-found: error
+          retention-days: 7
